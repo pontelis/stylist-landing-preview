@@ -1,0 +1,130 @@
+{
+  "3d": {
+    "1080x1438": "circle-figure.webp",
+    "540x719": "circle-bg.jpg",
+    "1800x2400": "looks-0067.webp",
+    "720x1280": "looks-0108.webp looks-0133.webp",
+    "1440x1914": "looks-0159.webp",
+    "1060x1325": "looks-0223.webp",
+    "880x200": "looks-edge.png",
+    "1536x2048": "street-0071.jpg",
+    "640x1024": "street-shop.jpg",
+    "896x1024": "street-window.jpg",
+    "2048x1632": "street-signs.webp",
+    "308x1068": "gates-figure.webp",
+    "1440x1920": "gates-bg.jpg"
+  },
+  "rental": {
+    "1200x1600": "b1.webp b2.webp",
+    "720x904": "b3.mp4 b3.webp g2.mp4 g2.webp k2.mp4 k2.webp n2.mp4 n2.webp s2.mp4 s2.webp",
+    "720x1280": "g1.webp g3.webp k1.webp k3.webp n1.webp n3.webp s1.webp s3.webp"
+  },
+  "close/depth": {
+    "405x324": "k0092.jpg",
+    "720x576": "k0147.jpg k0211.jpg"
+  },
+  "close": {
+    "810x648": "k0092.webp",
+    "1440x1152": "k0147.webp k0211.webp"
+  },
+  "depth": {
+    "525x700": "0011.jpg 0020.jpg 0027.jpg 0028.jpg 0033.jpg 0034.jpg 0040.jpg 0041.jpg 0046.jpg 0047.jpg 0059.jpg 0060.jpg 0062.jpg 0063.jpg 0068.jpg 0071.jpg 0078.jpg 0080.jpg 0083.jpg 0087.jpg 0091r.jpg 0093l.jpg 0095.jpg 0096.jpg 0119.jpg 0120.jpg 0123.jpg 0125.jpg 0137.jpg 0142.jpg 0159.jpg 0167.jpg 0170.jpg 0179.jpg 0181.jpg 0184.jpg 0191.jpg 0201.jpg 0202.jpg 0210.jpg 0211.jpg 0218.jpg 0219.jpg 0226.jpg 0227.jpg 0236.jpg 0240.jpg h0003a.jpg h0003b.jpg h45.jpg p0001a.jpg p0001b.jpg p0002a.jpg p0002b.jpg v0225a.jpg v0225b.jpg",
+    "360x640": "p0102a1.jpg p0102a2.jpg p0102b1.jpg p0102b2.jpg p0103a1.jpg p0103a2.jpg p0103b1.jpg p0103b2.jpg p0106a1.jpg p0106a2.jpg p0106b1.jpg p0106b2.jpg p0108a1.jpg p0108a2.jpg p0108b1.jpg p0108b2.jpg p0109a1.jpg p0109a2.jpg p0110a1.jpg p0110a2.jpg p0110b1.jpg p0110b2.jpg p0122a1.jpg p0122a2.jpg p0122b1.jpg p0122b2.jpg p0130a1.jpg p0130a2.jpg p0130b1.jpg p0130b2.jpg p0132a1.jpg p0132a2.jpg p0132b1.jpg p0132b2.jpg p0135a1.jpg p0135a2.jpg p0135b1.jpg p0135b2.jpg p0145a1.jpg p0145a2.jpg p0145b1.jpg p0145b2.jpg t0102a.jpg t0102b.jpg t0103a.jpg t0103b.jpg t0106a.jpg t0106b.jpg t0108a.jpg t0108b.jpg t0109a.jpg t0109b.jpg t0110a.jpg t0110b.jpg t0122a.jpg t0122b.jpg t0130a.jpg t0130b.jpg t0132a.jpg t0132b.jpg t0135a.jpg t0135b.jpg t0145a.jpg t0145b.jpg"
+  },
+  "fig": {
+    "525x700": "0123.png 0159.png 0167.png 0179.png 0191.png 0201.png",
+    "360x640": "p0108b2.png t0109b.png t0110a.png t0122a.png t0130b.png t0132a.png t0135a.png t0145b.png"
+  },
+  "img": {
+    "1050x1400": "0011.webp 0020.webp 0027.webp 0028.webp 0033.webp 0034.webp 0040.webp 0041.webp 0046.webp 0047.webp 0059.webp 0060.webp 0062.webp 0063.webp 0068.webp 0071.webp 0078.webp 0080.webp 0083.webp 0087.webp 0091r.webp 0093l.webp 0095.webp 0096.webp 0119.webp 0120.webp 0123.webp 0125.webp 0159.webp 0167.webp 0170.webp 0179.webp 0181.webp 0184.webp 0191.webp 0201.webp 0202.webp 0210.webp 0211.webp 0218.webp 0219.webp 0226.webp 0227.webp 0236.webp 0240.webp h0003a.webp h0003b.webp h45.webp p0001a.webp p0001b.webp p0002a.webp p0002b.webp v0225a.webp v0225b.webp",
+    "1053x1400": "0137.webp 0142.webp",
+    "720x1280": "p0102a1.webp p0102a2.webp p0102b1.webp p0102b2.webp p0103a1.webp p0103a2.webp p0103b1.webp p0103b2.webp p0106a1.webp p0106a2.webp p0106b1.webp p0106b2.webp p0108a1.webp p0108a2.webp p0108b1.webp p0108b2.webp p0109a1.webp p0109a2.webp p0110a1.webp p0110a2.webp p0110b1.webp p0110b2.webp p0122a1.webp p0122a2.webp p0122b1.webp p0122b2.webp p0130a1.webp p0130a2.webp p0130b1.webp p0130b2.webp p0132a1.webp p0132a2.webp p0132b1.webp p0132b2.webp p0135a1.webp p0135a2.webp p0135b1.webp p0135b2.webp p0145a1.webp p0145a2.webp p0145b1.webp p0145b2.webp t0102a.webp t0102b.webp t0103a.webp t0103b.webp t0106a.webp t0106b.webp t0108a.webp t0108b.webp t0109a.webp t0109b.webp t0110a.webp t0110b.webp t0122a.webp t0122b.webp t0130a.webp t0130b.webp t0132a.webp t0132b.webp t0135a.webp t0135b.webp t0145a.webp t0145b.webp",
+    "680x908": "v0052a.webp v0052b.webp",
+    "496x660": "v0055a.webp v0055b.webp",
+    "720x960": "v0243a.webp v0243b.webp"
+  },
+  "m": {
+    "800x1067": "0011.webp 0020.webp 0027.webp 0028.webp 0033.webp 0034.webp 0040.webp 0041.webp 0046.webp 0047.webp 0059.webp 0060.webp 0062.webp 0063.webp 0068.webp 0071.webp 0078.webp 0080.webp 0083.webp 0087.webp 0091r.webp 0093l.webp 0095.webp 0096.webp 0119.webp 0120.webp 0123.webp 0125.webp 0159.webp 0167.webp 0170.webp 0179.webp 0181.webp 0184.webp 0191.webp 0201.webp 0202.webp 0210.webp 0211.webp 0218.webp 0219.webp 0226.webp 0227.webp 0236.webp 0240.webp h0003a.webp h0003b.webp h45.webp p0001a.webp p0001b.webp p0002a.webp p0002b.webp v0225a.webp v0225b.webp",
+    "800x1064": "0137.webp 0142.webp"
+  },
+  "mask": {
+    "1050x1400": "0046.png 0047.png",
+    "1053x1400": "0137.png 0142.png",
+    "720x1280": "t0109a.png t0109b.png"
+  },
+  "og": {
+    "1200x630": "home-en.jpg home-ja.jpg home-ru.jpg rental-en.jpg rental-ja.jpg rental-ru.jpg work-01-en.jpg work-01-ja.jpg work-01-ru.jpg work-02-en.jpg work-02-ja.jpg work-02-ru.jpg work-03-en.jpg work-03-ja.jpg work-03-ru.jpg work-04-en.jpg work-04-ja.jpg work-04-ru.jpg work-05-en.jpg work-05-ja.jpg work-05-ru.jpg work-06-en.jpg work-06-ja.jpg work-06-ru.jpg",
+    "180x180": "icon-180.png",
+    "96x96": "icon-96.png"
+  },
+  "ser": {
+    "810x1215": "0091l.webp 0092r.webp 0093r.webp 0094l.webp 0094r.webp",
+    "1080x1436": "0146.webp 0147.webp 0159.webp",
+    "1080x1343": "0208.webp 0214.webp",
+    "1080x1350": "0212.webp 0213.webp"
+  },
+  "ser/t": {
+    "213x320": "0091l.webp 0092r.webp 0093r.webp 0094l.webp 0094r.webp",
+    "241x320": "0146.webp 0147.webp 0150.webp 0152.webp 0159.webp",
+    "257x320": "0208.webp 0214.webp",
+    "256x320": "0212.webp 0213.webp 0217.webp"
+  },
+  "start": {
+    "496x660": "cape.webp",
+    "992x1320": "map.webp she.webp",
+    "768x288": "pearls.webp",
+    "720x1280": "she.mp4",
+    "0": "start.bin"
+  },
+  "story": {
+    "1000x747": "0012.webp 0013.webp 0015.webp",
+    "750x1000": "0019.webp 0023.webp 0025.webp 0026.webp 0030.webp 0044.webp 0045.webp 0048.webp 0081.webp 0082.webp 0085.webp 0089.webp 0111.webp 0173.webp 0174.webp 0177.webp 0180.webp 0183.webp 0185.webp 0187.webp 0190.webp 0193.webp",
+    "720x960": "0024.webp 0029.webp",
+    "751x1000": "0112.webp 0113.webp 0114.webp 0115.webp 0116.webp 0117.webp 0118.webp",
+    "753x1000": "0195.webp",
+    "800x1000": "0228.webp 0229.webp 0230.webp 0231.webp 0232.webp 0233.webp 0234.webp 0235.webp",
+    "720x1280": "h07.webp h17.webp h18.webp h34.webp h41.webp",
+    "1000x1777": "h10.webp h49.webp",
+    "1200x658": "p0002-1.webp",
+    "1200x840": "p0002-2.webp",
+    "1200x1501": "p0002-4.webp",
+    "1200x1500": "p0002-5.webp"
+  },
+  "story/clip": {
+    "540x720": "0024.mp4 0024.webp 0029.mp4 0029.webp",
+    "406x720": "0049-1.mp4 0049-1.webp 0049-2.mp4 0049-2.webp 0049-4.mp4 0049-4.webp h38.mp4 h38.webp",
+    "542x720": "0150.mp4 0150.webp 0152.mp4 0152.webp",
+    "576x720": "0217.mp4 0217.webp",
+    "720x1280": "h11.mp4 h11.webp h31.mp4 h31.webp h44.mp4 h44.webp"
+  },
+  "thumb": {
+    "300x400": "0011.webp 0020.webp 0027.webp 0028.webp 0033.webp 0034.webp 0040.webp 0041.webp 0046.webp 0047.webp 0059.webp 0062.webp 0068.webp 0071.webp 0078.webp 0080.webp 0083.webp 0087.webp 0091r.webp 0093l.webp 0095.webp 0096.webp 0119.webp 0120.webp 0123.webp 0125.webp 0159.webp 0167.webp 0170.webp 0179.webp 0181.webp 0184.webp 0191.webp 0201.webp 0202.webp 0210.webp 0211.webp 0218.webp 0219.webp 0226.webp 0227.webp 0236.webp 0240.webp h0003a.webp h0003b.webp h45.webp p0001a.webp p0001b.webp p0002a.webp p0002b.webp v0052a.webp v0052b.webp v0225a.webp v0225b.webp v0243a.webp v0243b.webp",
+    "301x400": "0137.webp 0142.webp v0055a.webp v0055b.webp",
+    "225x400": "t0102a.webp t0102b.webp t0103a.webp t0103b.webp t0106a.webp t0106b.webp t0108a.webp t0108b.webp t0109a.webp t0109b.webp t0110a.webp t0110b.webp t0122a.webp t0122b.webp t0130a.webp t0130b.webp t0132a.webp t0132b.webp t0135a.webp t0135b.webp t0145a.webp t0145b.webp"
+  },
+  "piece": {
+    "720x1280": "0108a.webp 0108b.webp 0110a.webp 0110b.webp 0122a.webp 0122b.webp 0130a.webp 0130b.webp 0132a.webp 0132b.webp 0145a.webp 0145b.webp"
+  },
+  "video": {
+    "680x908": "v0052a.mp4 v0052b.mp4",
+    "496x660": "v0055a.mp4 v0055b.mp4",
+    "720x960": "v0243a.mp4 v0243b.mp4"
+  },
+  "vol": {
+    "1050x1400": "0046-bg.jpg 0046-m.png 0046-v.jpg 0047-bg.jpg 0047-m.png 0047-v.jpg",
+    "526x351": "0046-z.png 0047-z.png 0137-z.png 0142-z.png t0109b-z.png",
+    "1053x1400": "0137-bg.jpg 0137-m.png 0137-v.jpg 0142-bg.jpg 0142-m.png 0142-v.jpg",
+    "720x1280": "t0109a-bg.jpg t0109a-v.jpg t0109b-bg.jpg t0109b-v.jpg",
+    "1080x1920": "t0109a-g.png t0109a-m.png t0109b-m.png",
+    "789x351": "t0109a-z.png"
+  },
+  "xl": {
+    "1350x1800": "0027.webp 0028.webp 0030.webp",
+    "1440x1920": "0123.webp 0125.webp",
+    "1272x1688": "h0003.webp"
+  },
+  "xl/depth": {
+    "525x700": "0030.jpg",
+    "636x844": "h0003.jpg"
+  }
+}

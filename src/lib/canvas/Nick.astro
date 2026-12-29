@@ -1,0 +1,7 @@
+---
+// Text where every “@handle” is a link to a profile: the same thing at.ts does on the canvas, but in server HTML.
+import { profile } from './site'
+interface Props { s: string }
+const parts = Astro.props.s.split(/(@[\w.]*\w)/).filter(Boolean)
+---
+{parts.map(p => p[0] === '@' ? <a href={profile(p)} rel="noopener noreferrer">{p}</a> : p)}

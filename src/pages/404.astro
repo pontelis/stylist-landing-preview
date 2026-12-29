@@ -1,0 +1,23 @@
+---
+// An address that does not exist
+import { SITE } from '../lib/canvas/site'
+import { LANGS, T } from '../lib/canvas/i18n'
+import { url } from '../lib/canvas/addr'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · {SITE.name}</title>
+    <style>
+      @font-face { font-family: "Inter Tight"; src: url(/fonts/InterTight-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+      body { margin: 0; padding: 30px 40px; background: #f3f1ec; color: #111110; font: 500 16px/1.5 "Inter Tight", Helvetica, Arial, sans-serif }
+      a { color: inherit }
+    </style>
+  </head>
+  <body>
+    {LANGS.map(l => <p lang={l}>{T('This page does not exist.', l)} <a href={url(l)}>{T('All works', l)}</a></p>)}
+  </body>
+</html>

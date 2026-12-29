@@ -1,0 +1,84 @@
+---
+// The works as a plain page: headings, captions, pieces, team and photos. It lies in the HTML next to the canvas and is built from the same data.
+// While the canvas works, this layer is hidden and its photos are not loaded. Without WebGL or scripts (which is how search engines and AI assistants see the page) it is the page.
+// At the address of a work (work) only that work is here, but in full: every frame of the series, and every piece for the rental.
+import Nick from './Nick.astro'
+import { WORKS, SECTIONS, RENT } from './works'
+import { STORIES } from './story-data'
+import { THINGS } from './things'
+import { alt } from './alt'
+import { SITE, profile } from './site'
+import { T, quote, frameNo, type Lang } from './i18n'
+import { PAGES, url, textOf } from './addr'
+
+interface Props { lang: Lang; work: number }
+const { lang, work } = Astro.props
+const t = (s: string) => T(s, lang), two = (n: number) => String(n).padStart(2, '0')
+const works = WORKS.map((w, i) => {
+  const s = STORIES.find(s => s.id === w.id)
+  const items: [string, string][] = s?.credits.length ? s.credits : (w.bd?.layers ?? []).map(l => [l.label.n, l.label.by])
+  return { w, i, page: PAGES[w.id], items, team: s?.team ?? [], more: s ? [...s.items, ...s.extra.flatMap(e => e.items)] : [] }
+})
+const own = works.filter(o => o.page), one = work < 0 ? null : works[work]
+const img = (w: typeof WORKS[number], f: string) => ({ src: `/canvas/img/${f}.webp`, width: w.tall ? 720 : 1050, height: w.tall ? 1280 : 1400, alt: alt(f, lang) })
+---
+<main id="plain">
+  {one ? (
+    <article>
+      <p class="m"><a href={url(lang)}>{SITE.name}</a></p>
+      <h1><Nick s={t(one.w.t)} /></h1>
+      <p><Nick s={t(one.w.d)} /></p>
+      <p>{textOf(work).desc[lang]}</p>
+      {one.team.length > 0 && <h2>{t('Team')}</h2>}
+      {one.team.length > 0 && <dl>{one.team.map(([role, name, at]) => <div><dt>{t(role)}</dt><dd><Nick s={[name, at].filter(Boolean).join(' ')} /></dd></div>)}</dl>}
+      <div class="ph">
+        {one.w.im.map(f => <img {...img(one.w, f)} loading="lazy" decoding="async" />)}
+        {one.w.id !== RENT && one.more.map((it, k) => <img src={`/canvas/story/${it.f}.webp`} width="1050" height={Math.round(1050 / it.a)} alt={`${t(one.w.t)}, ${frameNo(k + 1, lang)}`} loading="lazy" decoding="async" />)}
+      </div>
+      {one.w.id === RENT && THINGS.map(th => (
+        <section>
+          <h2>{t(th.t)}</h2>
+          <p>{t(th.d)}</p>
+          <blockquote>{quote(t(th.q), lang)}</blockquote>
+          <div class="ph">{th.pics.map((p, k) => <img src={`/canvas/rental/${p.f}.webp`} width="720" height={p.v ? 904 : 1280} alt={`${t(th.t)}, ${frameNo(k + 1, lang)}`} loading="lazy" decoding="async" />)}</div>
+        </section>
+      ))}
+      <p>{t('For work, write here')}: <a href={profile(SITE.nick)} rel="noopener noreferrer">{SITE.link} {SITE.nick}</a></p>
+      <h2>{t('Other works')}</h2>
+      <ul>
+        {own.filter(o => o !== one).map(o => <li><a href={url(lang, o.i)}>{t(o.w.t)}</a></li>)}
+        <li><a href={url(lang)}>{t('All works')}</a></li>
+      </ul>
+    </article>
+  ) : (
+    <>
+      <p class="h">{SITE.name}</p>
+      <p>{t('A short text about you: who you are, what you do and for whom. Three lines is a good length.')}</p>
+      <blockquote>{t('“One line from the author goes here, two rows at most”')}</blockquote>
+      <h2>{t('In short')}</h2>
+      <dl>
+        <div><dt>{t('Name')}</dt><dd>{SITE.name}, <Nick s={SITE.nick} /></dd></div>
+        <div><dt>{t('Profession and city')}</dt><dd>{t('Profession, city')}</dd></div>
+        <div><dt>{t('Services')}</dt><dd>{t('What can be commissioned, separated by commas')}</dd></div>
+        <div><dt>{t('Works')}</dt><dd><ul>{own.map(o => <li><a href={url(lang, o.i)}>{t(o.w.t)}</a>: {t(o.w.d)}</li>)}</ul></dd></div>
+        <div><dt>{t('Contact')}</dt><dd><a href={profile(SITE.nick)} rel="noopener noreferrer">{SITE.link} {SITE.nick}</a></dd></div>
+      </dl>
+      {SECTIONS.map((name, s) => (
+        <section>
+          <h2>{t(name)}</h2>
+          {works.filter(o => o.w.s === s).map(o => (
+            <article id={two(o.i + 1)}>
+              <h3>{o.page ? <a href={url(lang, o.i)}>{t(o.w.t)}</a> : <Nick s={t(o.w.t)} />}</h3>
+              <p><Nick s={t(o.w.d)} /></p>
+              {o.items.length > 0 && <p>{t('Pieces')}: <Nick s={o.items.map(([n, by]) => `${t(n)} ${t(by)}`).join(', ')} /></p>}
+              {o.team.length > 0 && <p>{t('Team')}: <Nick s={o.team.map(([role, name, at]) => `${t(role)} ${[name, at].filter(Boolean).join(' ')}`).join(', ')} /></p>}
+              <div class="ph">{o.w.im.map(f => <img {...img(o.w, f)} loading="lazy" decoding="async" />)}</div>
+            </article>
+          ))}
+        </section>
+      ))}
+    </>
+  )}
+  <p class="m">{t('The animated canvas needs WebGL 2. This is its simple version.')}</p>
+  <p class="m"><a href={SITE.credit} target="_blank" rel="noopener">{t('Design and development: Pontelis ↗')}</a></p>
+</main>

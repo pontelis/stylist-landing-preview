@@ -1,0 +1,177 @@
+/* A phone (the class phone is set by a script in the head of Canvas.astro: the screen is taller than wide by a quarter) and a finger (the class touch, main.ts).
+   Everything here is only under these classes: this file does not touch the large screen.
+   --vh is the screen without the bars of the browser, --safe is what is always visible (view.ts): the scene stands on --vh, the text at the bottom edge on --safe. */
+.touch canvas:not(#start canvas):not(.d3 canvas){height:var(--vh,100vh)}
+.touch .ov,.touch.start-on #start,.touch #index,.touch #field{bottom:auto;height:var(--vh,100vh)}
+.touch,.touch body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.touch #c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Safari 27: while its bottom bar hides or comes out, the page learns about the scroll only once in 100 ms (battery saving),
+   and the rail, which is moved by the script, stands and jumps. The rule switches itself off if the page has a scroll-driven animation that
+   the browser computes together with the scripts: github.com/WebKit/WebKit/commit/b07ce30ae0052f005a29fb74c470e2f63f3a1144.
+   This animation changes a variable nobody reads: nothing changes on the screen because of it. -webkit-touch-callout exists only in Safari on iPhone and iPad */
+@supports (-webkit-touch-callout:none) and (animation-timeline:scroll()){
+.phone #c{animation-name:every-frame;animation-fill-mode:both;animation-timeline:scroll(root)}      /* do not shorten to animation: in the shorthand Safari does not accept scroll() */
+@keyframes every-frame{from{--every-frame:0}to{--every-frame:1}}
+}
+/* in power saving an iPhone draws its large button over a standing video: the frame matters more, the video wakes up from a touch (view.ts) */
+.touch video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+
+/* a tablet and a phone in landscape: the view of a large screen, the bottom line goes above the bar of the browser */
+.touch:not(.phone){--low:calc(var(--vh,100vh) - var(--safe,100vh))}
+.touch:not(.phone) #ruler{bottom:calc(var(--low) + 34px)}
+.touch:not(.phone) .bl,.touch:not(.phone) .br{bottom:calc(var(--low) + 30px)}
+.touch:not(.phone) #made{bottom:calc(var(--low) + 36px + 1.3em)}
+.touch:not(.phone) #start .go{margin-bottom:var(--low)}
+/* a phone in landscape */
+.low #ruler,.low #hint,.low .br,.low #brand .m,.low #bw,.low #sr{display:none}
+.low #cap .b{display:inline}
+.low #cap{line-height:1.3}
+.low #intro p{max-width:270px}
+.low .bl#up{left:auto;right:40px;bottom:calc(var(--low) + 16px)}
+.touch.low #made{bottom:calc(var(--low) + 22px + 1.3em)}
+.low .rent{--rt:44px;--rf:calc(var(--low) + 86px)}
+.low .rent-name,.low .rent-quote{top:12px}
+.low .rent-quote{font-size:18px;right:200px}
+.low .rent-link{bottom:auto;top:12px}
+
+html.phone{--s:14px;--t:17px;--h:36px;--e:16px;--low:calc(var(--vh,100vh) - var(--safe,100vh));touch-action:pan-y;overscroll-behavior-y:none}
+.phone body{touch-action:pan-y;overflow-x:hidden;overflow-x:clip}      /* clip: hidden on body together with hidden on html would unhook sticky from the page */
+.phone .stop{height:0}
+
+/* The canvas, the stories and the start screen lie on the page, the browser itself moves them vertically (stage.ts). fixed would lag behind the finger here:
+   Safari scrolls the page more often than it gives frames to the script */
+#stage{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+#pin{position:sticky;top:0;height:var(--vh,100vh);isolation:isolate}
+/* The canvas is taller than the visible part by the bar of the browser. At the very end of the page this reserve would push it up, under the header:
+   on the last segment it keeps to the visible part (--safe), and what is left over at the bottom is cut off, otherwise the page would become longer by it */
+#stage.end{overflow:clip}
+#stage.end #pin{height:var(--safe,100vh)}
+#pin>#c{position:absolute;pointer-events:auto}
+#pin>.ov{position:absolute}
+.phone.fldv #pin,.phone.qa:not(.paged) #pin{position:fixed;left:0;right:0}
+.phone #story{position:absolute;height:0}
+.phone .st{will-change:auto}
+.phone .st.on{display:none}
+.phone .st.near,.phone .stw.near{display:block}
+.phone .stw{position:absolute;left:0;top:0;width:100%;display:none}
+.phone .stw .st{position:sticky;top:0;display:block}
+.phone.start-on #start{position:absolute}
+.phone.fld,.phone.fld body{touch-action:none}
+html.touch.start-hold,.touch.start-hold body{touch-action:none}
+
+/* the header: the name and two buttons; “Portfolio”, the years and the link are in the index */
+.phone .top{left:var(--e);right:var(--e);top:0;height:46px;align-items:center;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s}
+.phone .top #brand .m,.phone .top a,.phone #bw{display:none}
+.phone .top button{padding:12px 0}
+.phone .top button+button{margin-left:18px}
+@media (max-width:345px){.phone .top button+button{margin-left:12px}}
+.phone .br{display:none}
+/* The strip of paper under the header (head.ts). It is taller by 80px above the screen: on an iPhone the page is seen under the clock too, photos must not peek out above the strip.
+   It goes farther than its own height so that the header does not stop under the clock, and there it hides completely: otherwise Safari would keep its colour by the clock */
+.phone.story-c1 #storyband{top:-80px;height:126px;background:var(--bg);opacity:1;visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s}
+.phone.hstrip #storyband{visibility:visible}
+.phone.hgone .top,.phone.hgone #storyband{transform:translateY(-126px);visibility:hidden;transition-delay:0s,.38s}
+.phone.idx .top,.phone.fldv .top,.phone .top:focus-within:has(:focus-visible){transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.phone .top,.phone #storyband{transition:none!important}}
+
+/* the first screen */
+.phone #intro{right:var(--e)}
+.phone #intro p{margin-top:18px;line-height:1.36}
+
+/* the rail */
+.phone #cap{align-items:baseline}
+.phone #cap .b{display:block;font-size:var(--t);line-height:1.2;margin:0 0 3px;text-wrap:balance}
+.phone #ruler{left:var(--e);right:var(--e);bottom:calc(var(--low) + 16px);transform:none;gap:0;justify-content:space-between;pointer-events:none}
+.phone #ruler i{height:6px}
+.phone #ruler i.on{height:12px}
+.phone #ruler i.g{margin-left:5px}
+.phone #hint{left:var(--e);bottom:auto;transition:none}
+.phone .bl#up{left:auto;right:var(--e);bottom:calc(var(--low) + 34px);padding:12px 0}
+.phone #made{right:var(--e);bottom:calc(var(--low) + 4px);padding:4px 0 12px}
+
+/* a breakdown: a number on the garment and the same digit in the line under the photo */
+.phone #lead text{fill:var(--bg);font:500 11px/1 var(--f);text-anchor:middle;dominant-baseline:central}
+.phone .lab{transform:none!important;text-align:left!important;padding-left:25px;line-height:18px}
+.phone .lab i{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 11px/18px var(--f);text-align:center}
+
+/* the finale */
+.phone #hint,.phone .fsec,.phone #outro{translate:0 var(--sy,0px)}
+.phone .fsec{font-size:12px;line-height:14px}
+.phone .fsec .m{margin-left:8px}
+.phone #outro h2{letter-spacing:var(--lh)}
+
+/* a close-up: the face and the tape fill the screen, the number of the frame is at the bottom */
+html.phone #cap{filter:opacity(calc((1 - var(--cuc,0)) * (1 - var(--sh,0))))}
+.phone #cu{left:var(--e);right:var(--e);bottom:calc(var(--low) + 52px)}
+.phone #cu h2{font-size:40px}
+.phone #cu p{margin-top:10px}
+.phone #cu .more{margin-top:4px}
+.phone #cuf{overflow:hidden}
+.phone #cus{left:0;background:none;padding:0}
+.phone #cus .in{left:0;right:0;top:0!important;height:100%}
+.phone #cus .k,.phone #cus h3,.phone #cus q,.phone #cus .g i{display:none}
+.phone #cus .g{position:static;margin:0}
+.phone #cus .n{left:var(--e);top:auto!important;bottom:calc(var(--low) + 36px);color:rgba(255,255,255,.75)}
+.phone #cus .n b{color:#fff}
+
+/* stories: the mosaic */
+.phone .c1 .sru{padding:0 var(--e) 28px}
+.phone .c1 .srt{display:block}
+.phone .c1 .srt h2{text-wrap:balance}
+.phone .c1 .srt span{display:block;padding:8px 0 0}
+.phone .c1 .sru li{padding:8px 0 0 4px;height:28px;font-size:12px}
+.phone .c1 .sru ol.many li{font-size:0;padding:0}
+.phone .c1 .sru ol.many li:nth-child(5n+1){font-size:12px;overflow:visible;padding:8px 0 0 3px}
+.phone .c1 .srm{grid-template-columns:1fr 1fr;gap:12px 16px;margin:16px 0 22px}
+.phone .c1 .srm dd{overflow-wrap:anywhere}
+.phone .c1 .sru:has(.src){padding-top:34px}
+.phone .c1 .src{flex-wrap:wrap;gap:2px 14px;margin:14px 0 12px}
+.phone .c1 .src span{flex:none!important;padding:0}
+
+/* rental: five strips one under another */
+.phone .rent-piece{left:0;right:0;top:auto;bottom:auto}
+.phone .rent-piece>img{height:auto}
+.phone .rent-tag{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px var(--e) 9px;color:#fff;font-weight:500;font-size:var(--t);line-height:1.2;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5))}
+.phone .rent-name{left:var(--e);right:var(--e);top:14px}
+.phone .rent-quote{left:var(--e);right:var(--e);top:64px;font-size:20px;line-height:1.18}
+.phone .rent-link{right:var(--e);bottom:auto;top:4px;padding:10px 0}
+.phone .rent-name b{padding-right:120px}
+
+/* “All works”: the title in one line, the sections under it, the line moves sideways under the finger */
+.phone #pbig{left:var(--e);right:auto;text-align:left;bottom:auto;top:calc(var(--safe,100vh) - 118px);font-size:44px;white-space:nowrap}
+.phone #psec{left:0;right:0;bottom:auto;top:calc(var(--safe,100vh) - 66px);justify-content:flex-start;gap:0;padding:0 calc(var(--e) - 10px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;pointer-events:auto}
+.phone #psec::-webkit-scrollbar{display:none}
+.phone #psec button{flex:none;padding:13px 10px}
+.phone #ptip{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+
+/* “Index”: one column, scrolled with a finger */
+#index .foot{display:none}
+.phone #index{display:block;padding:64px var(--e) 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.phone #index .cols{display:block;max-height:none;overflow:visible;max-width:none;--fs:18px}
+.phone #index ol+ol{margin-top:0}
+.phone #index a{padding:11px 0 10px;grid-template-columns:34px minmax(0,1fr) 40px}
+.phone #index li.h,.phone #index li.h:first-child{padding:20px 0 8px}
+.phone #index .cols:hover a{color:var(--ink)}
+.phone #index a:active{color:var(--mute)}
+.phone #iprev{display:none}
+.phone #index .foot{display:flex;justify-content:space-between;padding:26px 0 calc(var(--low) + 40px)}
+.phone #index .foot a{display:inline;padding:0;border:0;color:var(--ink)}
+.phone.idx .top{background:var(--bg);left:0;right:0;padding:0 var(--e)}
+
+/* the start screen: the name at the top, the cape under it */
+.phone #hello{left:var(--e);right:var(--e);top:68px;transform:none}
+.phone #hello .n{font-size:min(19.4vw,9.8vh)}
+.phone #hello p{margin-top:14px;max-width:320px}
+.phone #start .go{left:var(--e);bottom:auto;top:calc(68px + min(38.8vw,19.6vh) + 78px)}
+
+/* the languages are the first line of the index; on a phone in landscape they are in the header while the index is open */
+.phone .top .lang,.low:not(.idx) .top .lang{display:none}
+.phone #index .lang{display:flex;gap:6px;margin:0 0 0 -10px}
+.phone #index .lang a{display:block;padding:12px 10px;border:0;color:var(--mute)}
+.phone #index .lang a[aria-current]{color:var(--ink)}
+.phone .nogl .top .lang{display:inline}
+.phone .nogl .top{padding:14px var(--e) 0}
+.phone .nogl #plain{padding:40px var(--e) 60px}
+.phone .nogl{overflow-x:visible}
+.phone .nogl .top .lang a{display:inline}
+.phone .nogl #plain dl div{grid-template-columns:1fr;gap:2px}

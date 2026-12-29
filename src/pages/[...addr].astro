@@ -1,0 +1,9 @@
+---
+// /ru/, /ja/, /work-01/, /ru/work-01/ and the other addresses from src/lib/canvas/addr.ts
+import Canvas from '../lib/canvas/Canvas.astro'
+import { ADDRS } from '../lib/addrs'
+
+export const getStaticPaths = () => ADDRS.filter(a => a.addr).map(({ addr, lang, work }) => ({ params: { addr }, props: { lang, work } }))
+const { lang, work } = Astro.props
+---
+<Canvas lang={lang} work={work} />

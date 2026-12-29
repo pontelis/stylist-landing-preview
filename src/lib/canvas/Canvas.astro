@@ -1,0 +1,166 @@
+---
+// The canvas: the whole site as one page. The scene is drawn in <canvas> (src/lib/canvas), the text lies on top as ordinary DOM.
+// The index is built here, on the server, from the same list of works as the scene: it is in the HTML without scripts too.
+// Next to it are all the works as plain text and photos (Plain.astro): search engines and AI assistants read them, and people without WebGL see them.
+// This same file builds the addresses of languages and works: src/pages/[...addr].astro calls it with lang and work (addr.ts).
+import '../../styles/canvas.css'
+import '../../styles/canvas-phone.css'
+import { WORKS, SECTIONS, SIGN } from './works'
+import { LANGS, NAMES, T, type Lang } from './i18n'
+import { url, textOf, ogOf } from './addr'
+import { photo } from './mid'
+import { SITE, profile } from './site'
+import Plain from './Plain.astro'
+interface Props { lang?: Lang; /** number of the work this address belongs to; −1 is the canvas itself */ work?: number }
+const { lang = 'en', work = -1 } = Astro.props
+const t = (s: string) => T(s, lang), { title, desc } = textOf(work)
+const two = (n: number) => String(n).padStart(2, '0')
+const HOME_LINK = profile(SITE.nick)
+// the index stands in two columns of about equal height: a section name counts as one and a half rows, a long work title as two
+const rows = WORKS.map((w, i) => ({ w, i, head: i === 0 || WORKS[i - 1].s !== w.s }))
+const weight = (r: typeof rows[number]) => (r.head ? 1.5 : 0) + (r.w.t.length > 28 ? 2 : 1)
+const years = `${Math.min(...WORKS.map(w => w.y))}–${Math.max(...WORKS.map(w => w.y))}`
+const total = rows.reduce((a, r) => a + weight(r), 0)
+let acc = 0
+const cut = rows.findIndex(r => (acc += weight(r)) > total / 2)
+const cols = [rows.slice(0, cut), rows.slice(cut)]
+// the browser tab icon: “by N” in an ink-coloured circle
+const ICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#111110"/><text x="32" y="40" text-anchor="middle" font-family="Inter Tight,Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="500" font-size="25" letter-spacing="-1.2" fill="#f3f1ec">by ${SITE.by[0]}</text></svg>`)
+// Full addresses can be written only when the domain is set (site in astro.config.mjs): without it canonical and hreflang are left out
+const full = (l: Lang) => Astro.site && new URL(url(l, work), Astro.site).href
+const og = Astro.site && new URL(ogOf(lang, work), Astro.site).href
+const LOCALE = { en: 'en_US', ru: 'ru_RU', ja: 'ja_JP' }
+// Who this is, for search engines
+const LD = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: lang, name: title[lang],
+  mainEntity: { '@type': 'Person', name: SITE.name, alternateName: SITE.nick.slice(1), description: textOf(-1).desc[lang], sameAs: [HOME_LINK] },
+}).replaceAll('<', '\\u003c')
+// What this address needs first, the browser asks for at once, without waiting for the scripts. The canvas itself opens with the start screen: the beads and their places.
+// A link to a work does not show the start screen; the photos of the pair go first there: thumbnails, then full frames, smaller ones for a phone (the same choice as in scene.ts)
+const SMALL = '(max-width: 599px) and (max-aspect-ratio: 4/5)', BIG = '(min-width: 600px) and (min-height: 500px)'
+const early = work < 0 ? ['/canvas/start/pearls.webp', '/canvas/start/start.bin'].map(href => ({ href }))
+  : [...WORKS[work].im.map(id => ({ href: `/canvas/thumb/${id}.webp`, fetchpriority: 'high' as const })),
+    ...WORKS[work].im.flatMap(id => [[true, SMALL], [false, BIG]].map(([s, media]) => ({ href: photo(id, s as boolean), media: media as string, fetchpriority: 'low' as const })))]
+const Sig = work < 0 ? 'h1' : 'div'      // on a work page the main heading is the title of the work (Plain.astro)
+const langs = LANGS.map(l => ({ l, href: url(l, work), name: NAMES[l] }))
+---
+<!doctype html>
+<html lang={lang} class="wait">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f1ec" />
+    <meta name="referrer" content="same-origin" />
+    <script is:inline>if (matchMedia('(max-aspect-ratio: 4/5), (orientation: portrait) and (hover: none) and (pointer: coarse)').matches) document.documentElement.classList.add('phone')</script>
+    <title>{title[lang]}</title>
+    <meta name="description" content={desc[lang]} />
+    {full(lang) && <link rel="canonical" href={full(lang)} />}
+    {full(lang) && LANGS.map(l => <link rel="alternate" hreflang={l} href={full(l)} />)}
+    {full(lang) && <link rel="alternate" hreflang="x-default" href={full('en')} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title[lang]} />
+    <meta property="og:description" content={desc[lang]} />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    {full(lang) && <meta property="og:url" content={full(lang)} />}
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={LD} />
+    <link rel="preload" href="/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin />
+    {early.map(p => <link rel="preload" as="fetch" crossorigin {...p} />)}
+    <link rel="icon" type="image/svg+xml" href={ICON} />
+    <link rel="icon" type="image/png" sizes="96x96" href="/canvas/og/icon-96.png" />
+    <link rel="apple-touch-icon" href="/canvas/og/icon-180.png" />
+  </head>
+  <body class="nogl">
+    <script is:inline>
+      // scripts work: show the canvas. Without them, as without WebGL (main.ts), #plain stays
+      document.body.classList.remove('nogl')
+      // the canvas script did not arrive or crashed before the first frame (html still has wait): #plain comes back
+      addEventListener('error', e => {
+        const html = document.documentElement, own = e.target === window ? (e.filename || '').includes('/_astro/') : e.target.type === 'module'
+        if (own && html.classList.contains('wait')) { html.classList.remove('wait', 'start-on', 'start-hold'); document.body.classList.add('nogl') }
+      }, true)
+    </script>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <section id="start" aria-label={SITE.name}>
+      <img alt={t('Portrait of the author')} />
+      <canvas aria-hidden="true"></canvas>
+      <div id="hello">
+        <div class="n"><span><i>{SITE.first}</i></span><span><i>{SITE.last}</i></span></div>
+        <p>{t('“One line from the author goes here, two rows at most”')}</p>
+      </div>
+      <span class="go m" aria-hidden="true">{t('Scroll ↓')}</span>
+    </section>
+    <div class="ov">
+      <div id="intro">
+        <Sig id="sig">
+          <span class="sr">{SIGN[0]} by {SITE.name}</span>
+          <span class="slot" aria-hidden="true"><span class="rise"><span class="col">{[...SIGN, SIGN[0]].map(w => <i>{w}</i>)}</span></span></span>
+          <span class="by" aria-hidden="true"><span>by {SITE.by}</span></span>
+        </Sig>
+        <p>{t('A short text about you: who you are, what you do and for whom. Three lines is a good length.')}</p>
+      </div>
+      <div id="sec"><span class="b" id="sn"></span><span class="m" id="sr"></span></div>
+      <div id="cap">
+        <div><span class="b" id="ct"></span><span class="m" id="cd"></span></div>
+        <div><span id="cn"></span> <span class="m" id="cm"></span></div>
+      </div>
+      <div id="outro"><h2><a href={HOME_LINK} target="_blank" rel="noopener noreferrer">{SITE.link}<br />{SITE.nick} ↗</a></h2><p>{t('For work, write here')}</p></div>
+      <div id="tip"><span class="m" id="tn"></span> <span class="b" id="tt"></span></div>
+      <svg id="lead"></svg>
+      <div id="ruler"></div>
+      <div class="bl m" id="hint">{t('Scroll ↓')}</div>
+      <button class="bl" id="up" type="button">{t('Back to start ↑')}</button>
+      <a id="made" href={SITE.credit} target="_blank" rel="noopener">{t('Design and development: Pontelis ↗')}</a>
+      <div class="br m">{years}</div>
+    </div>
+    <canvas id="veil" aria-hidden="true"></canvas>
+    <section id="field" aria-label={t('All works')}>
+      <p id="ptip" aria-live="polite"><span class="m"></span><span class="b"></span><span class="m"></span></p>
+      <h2 id="pbig"><span>{t('All works')}</span><sup>{WORKS.length}</sup></h2>
+      <div id="psec" role="group" aria-label={t('Sections')}>
+        {['All', ...SECTIONS].map((n, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} hidden={i > 0 && !WORKS.some(w => w.s === i - 1)}>{t(n)}</button>)}
+      </div>
+    </section>
+    <header class="top">
+      <div id="brand"><span class="b"><span id="bw"></span>by {SITE.name}</span><span class="m">{t('Portfolio')}</span></div>
+      <div>
+        <button id="pbtn" type="button" aria-expanded="false" aria-controls="field">{t('All works')}</button>
+        <button id="ibtn" type="button" aria-expanded="false" aria-controls="index">{t('Index')}</button>
+        <a href={HOME_LINK} target="_blank" rel="noopener noreferrer">{SITE.link} ↗</a>
+        <nav class="lang" aria-label={t('Language')}>{langs.map(({ l, href, name }) => <a href={href} hreflang={l} lang={l} aria-label={name} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}</nav>
+      </div>
+    </header>
+    <Plain lang={lang} work={work} />
+    <nav id="index" aria-label={t('Index of works')}>
+      <nav class="lang" aria-label={t('Language')}>{langs.map(({ l, href, name }) => <a href={href} hreflang={l} lang={l} aria-label={name} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}</nav>
+      <div class="cols">
+        {cols.map(col => (
+          <ol>
+            {col.map(({ w, i, head }) => (
+              <>
+                {head && <li class="h m">{t(SECTIONS[w.s])}</li>}
+                <li>
+                  <a href={url(lang, i)}>
+                    <span class="m">{two(i + 1)}</span>
+                    <span class="t">{t(w.t)}</span>
+                    <span class="m">{w.y}</span>
+                  </a>
+                </li>
+              </>
+            ))}
+          </ol>
+        ))}
+      </div>
+      <img id="iprev" alt="" />
+      <div class="foot"><span class="m">{t('Portfolio')}, {years}</span><a href={HOME_LINK} target="_blank" rel="noopener noreferrer">{SITE.link} ↗</a></div>
+    </nav>
+    <script>
+      import { runCanvas } from './main'
+      runCanvas()
+    </script>
+  </body>
+</html>

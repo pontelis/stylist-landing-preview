@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+# source photos and models for scripts/canvas
+photos/
+models/
+__pycache__/
